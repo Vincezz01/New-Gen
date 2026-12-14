@@ -1,0 +1,87 @@
+/* Solar Packages page. Uses the variables and fonts from site.css. */
+#menu a.on{color:#B45309}
+@media (min-width:961px){#menu a.on{color:var(--sun)}}
+.pk-hero{min-height:var(--hh,440px);padding:72px 0 64px}
+.pk-hero .hero-in{max-width:760px}
+.pk-hero .cta-row{margin-bottom:0}
+.pk-eb{color:var(--sun)}
+.pk-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 26px}
+.pk-filter button{font:600 .92rem var(--font);padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.18s}
+.pk-filter button:hover{border-color:var(--ink)}
+.pk-filter button.on{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.pk-count{margin-left:auto;font-size:.9rem;color:var(--text)}
+.pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pk-card[hidden]{display:none}
+.pk-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;transition:.2s}
+.pk-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(15,23,42,.4);border-color:#FDE68A}
+.pk-card.pulse{border-color:var(--sun);box-shadow:0 0 0 3px rgba(250,204,21,.45)}
+.pk-label{align-self:flex-start;font:700 11.5px/1 var(--font);letter-spacing:.18em;text-transform:uppercase;color:#B45309;background:#FEF3C7;border-radius:999px;padding:7px 12px}
+.pk-if{margin:18px 0 2px;font-size:.92rem;color:var(--text)}
+.pk-bill{margin:0 0 18px;font-size:1.25rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pk-price{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:20px}
+.pk-price small{display:block;font-size:.8rem;color:var(--text);margin-bottom:2px}
+.pk-price b{font-size:clamp(1.7rem,3vw,2.15rem);font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.pk-list{flex:1;list-style:none;margin:0 0 22px;padding:0}
+.pk-list li{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;color:var(--ink);font-weight:500}
+.pk-list .ck{flex:none;margin-top:2px;color:#15803D}
+.pk-ask{width:100%;justify-content:center}
+.pk-empty{padding:26px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--text)}
+.pk-note{margin:22px 0 28px;font-size:.88rem;color:var(--text)}
+.pk-addon{background:linear-gradient(135deg,var(--navy),#16224a);border-radius:24px;padding:clamp(26px,4vw,42px);color:#CBD5E1;border-left:6px solid var(--sun)}
+.pk-addon .eyebrow{color:var(--sun)}
+.pk-addon h3{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:8px}
+.pk-addon p{margin:0;font-size:1.05rem}.pk-addon b{color:var(--sun)}
+.pk-cta{padding-top:0}
+.pk-cta .leadcard{align-items:center}
+.pk-cta .leadcard p{margin:0}
+.pk-cta .btn{justify-self:start}
+@media (max-width:960px){.pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-cta .leadcard{grid-template-columns:1fr}}
+@media (max-width:640px){.pk-grid{grid-template-columns:1fr}.pk-hero{padding:48px 0}.pk-count{margin-left:0;width:100%}.pk-card{padding:22px}}
+
+/* separate pages: areas cards, home button row, spacing under the page header */
+.areas-g .svc .more{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:700;color:var(--ink);display:inline-flex;gap:6px;align-items:center;margin-top:auto}
+.areas-g .svc .more:hover{color:#B45309}
+.pg-areas .pk-note,.pg-packages .pk-note{margin-top:22px}
+.pk-page,.pg-packages{}
+#menu a.on{color:#B45309}
+.pk-hero#pagehead{min-height:var(--hh,440px)}
+
+/* package photos on the cards, and customer review photos under the packages */
+.pk-photos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 16px;border-radius:14px}
+.pk-photos img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:var(--soft)}
+.pk-swipe{margin:-10px 0 14px;font-size:.8rem;color:var(--text)}
+.pk-reviews{margin:0 0 32px}
+.pk-reviews h3{margin-bottom:16px}
+.pk-reviews .rev img{width:100%;object-fit:cover;border-radius:12px}
+
+/* review photos: 250 x 250 square (shrinks evenly only if the card is narrower) */
+.card.rev img{width:250px;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;align-self:center;flex:none}
+
+/* header: white when scrolled, clear with white text over the hero */
+header#top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:none;transition:background-color .25s,border-color .25s,color .25s}
+header#top .burger{color:var(--ink);border-color:var(--line)}
+header#top .logo .logo-light{display:none}
+header#top.over{background:transparent;color:#fff;border-bottom-color:transparent}
+header#top.over .burger{color:#fff;border-color:rgba(255,255,255,.35)}
+header#top.over .logo-light{display:block}
+header#top.over .logo-light ~ .logo-main{display:none}
+/* no white logo uploaded: a soft white glow keeps the normal logo readable on the dark photo */
+header#top.over .logo-main:first-child{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 5px rgba(255,255,255,.75))}
+body.has-hero header#top{margin-bottom:calc(-1 * var(--hdr,0px))}
+body.has-hero [data-sec]:first-of-type > .hero{padding-top:calc(var(--hdr,0px) + 40px)}
+@media (min-width:961px){
+  header#top #menu a{color:var(--ink)}
+  header#top #menu a:hover{background:var(--soft)}
+  header#top #menu a.on{color:#1D6FA5}
+  header#top.over #menu a{color:#fff}
+  header#top.over #menu a:hover{background:rgba(255,255,255,.12)}
+  header#top.over #menu a.on{color:var(--sun)}
+}
+/* wide screens: logo, menu and button on one row */
+@media (min-width:1200px){
+  header#top .bar{flex-wrap:nowrap;padding-bottom:12px;max-width:1320px}
+  header#top #menu{order:1;flex:1 1 0;min-width:0;justify-content:center;gap:2px;margin:0;padding:0}
+  header#top #menu a{padding:10px 8px;white-space:nowrap}
+  header#top .bar-r{order:2}
+  header#top .logo{flex:none}
+}

@@ -1,0 +1,189 @@
+/* Sidebar layout. Every class is prefixed "sb-" so nothing clashes with Bootstrap 3. */
+:root {
+  --sb-primary: #0b4db3;
+  --sb-primary-soft: rgba(11, 77, 179, .08);
+  --sb-bg: #f4f6f9;
+  --sb-surface: #fff;
+  --sb-text: #374151;
+  --sb-muted: #6b7280;
+  --sb-border: #e5e7eb;
+  --sb-width: 240px;
+  --sb-collapsed: 72px;
+}
+
+body.sb-body { background: var(--sb-bg); }
+
+/* ---------- Sidebar ---------- */
+.sb-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sb-width);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 12px;
+  background: var(--sb-surface);
+  border-right: 1px solid var(--sb-border);
+  overflow-y: auto;
+  z-index: 1000;
+  transition: width .2s ease;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.sb-sidebar ul { list-style: none; margin: 0; padding: 0; }
+
+.sb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 16px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sb-brand:hover, .sb-brand:focus { color: #111827; text-decoration: none; }
+
+.sb-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--sb-primary);
+  color: #fff;
+}
+
+.sb-btn {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: #f3f4f6;
+  cursor: pointer;
+}
+
+/* ---------- Menu ---------- */
+.sb-menu { display: flex; flex-direction: column; gap: 4px; }
+
+.sb-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sb-text);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sb-icon { display: inline-block; width: 18px; text-align: center; flex-shrink: 0; }
+
+a.sb-link:hover, a.sb-link:focus,
+button.sb-link:hover, button.sb-link:focus { background: #f1f5f9; color: var(--sb-primary); text-decoration: none; }
+.sb-link:focus-visible { outline: 2px solid var(--sb-primary); outline-offset: 2px; }
+a.sb-link.active, a.sb-link.active:hover, a.sb-link.active:focus { background: var(--sb-primary); color: #fff; }
+.sb-user { cursor: default; }
+
+/* ---------- Dropdown ---------- */
+.sb-chevron { font-size: 10px; transition: transform .2s ease; }
+.sb-has-sub.open > .sb-sub-toggle .sb-chevron { transform: rotate(180deg); }
+
+.sb-sub {
+  display: none;
+  margin: 2px 0 4px 24px !important;
+  padding-left: 10px !important;
+  border-left: 1px solid var(--sb-border);
+}
+.sb-has-sub.open > .sb-sub { display: block; }
+
+.sb-sub .sb-link { padding: 7px 10px; font-size: 13px; font-weight: 500; color: var(--sb-muted); }
+.sb-sub a.sb-link.active { background: var(--sb-primary-soft); color: var(--sb-primary); }
+
+/* ---------- Footer ---------- */
+.sb-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* ---------- Main ---------- */
+.sb-topbar, .sb-overlay { display: none; }
+
+.sb-main {
+  margin-left: var(--sb-width);
+  padding: 24px 12px 40px;
+  transition: margin-left .2s ease;
+}
+.sb-main .panel-body { overflow-x: auto; }
+
+/* ---------- Desktop: collapsible ---------- */
+@media (min-width: 1025px) {
+  .sb-sidebar.collapsed { width: var(--sb-collapsed); }
+  .sb-sidebar.collapsed .sb-label,
+  .sb-sidebar.collapsed .sb-sub { display: none !important; }
+  .sb-sidebar.collapsed .sb-link { justify-content: center; }
+  .sb-sidebar.collapsed .sb-top { flex-direction: column; gap: 10px; }
+  .sb-sidebar.collapsed + .sb-main { margin-left: var(--sb-collapsed); }
+}
+
+/* ---------- Tablet + phone: slide-in drawer ---------- */
+@media (max-width: 1024px) {
+  .sb-topbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: env(safe-area-inset-top) 16px 0;
+    background: var(--sb-surface);
+    border-bottom: 1px solid var(--sb-border);
+    z-index: 900;
+  }
+  .sb-topbar .sb-btn { min-width: 40px; min-height: 40px; font-size: 18px; }
+  .sb-topbar-title { font-size: 14px; font-weight: 700; }
+
+  .sb-sidebar {
+    width: min(280px, 85vw);
+    height: 100dvh;
+    padding-top: calc(16px + env(safe-area-inset-top));
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+  .sb-sidebar.mobile-open { transform: translateX(0); box-shadow: 0 0 30px rgba(15, 23, 42, .25); }
+
+  .sb-link { min-height: 44px; }
+  .sb-top .sb-btn { min-width: 40px; min-height: 40px; }
+
+  .sb-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 999; }
+  .sb-overlay:not([hidden]) { display: block; }
+
+  .sb-main,
+  .sb-sidebar.collapsed + .sb-main { margin-left: 0; padding-top: calc(56px + env(safe-area-inset-top) + 20px); }
+}
+
+body.sb-no-scroll { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .sb-sidebar, .sb-main, .sb-chevron { transition: none; } }
